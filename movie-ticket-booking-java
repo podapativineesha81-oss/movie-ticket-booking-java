@@ -1,0 +1,188 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Booking {
+
+    private int bookingId;
+    private String customerName;
+    private String movieName;
+    private int seats;
+
+    public Booking(int bookingId, String customerName, String movieName, int seats) {
+        this.bookingId = bookingId;
+        this.customerName = customerName;
+        this.movieName = movieName;
+        this.seats = seats;
+    }
+
+    public int getBookingId() {
+        return bookingId;
+    }
+
+    public void update(String customerName, String movieName, int seats) {
+        this.customerName = customerName;
+        this.movieName = movieName;
+        this.seats = seats;
+    }
+
+    public void display() {
+        System.out.println("------------------------------");
+        System.out.println("Booking ID   : " + bookingId);
+        System.out.println("Customer     : " + customerName);
+        System.out.println("Movie        : " + movieName);
+        System.out.println("Seats        : " + seats);
+    }
+}
+
+public class MovieTicketBookingSystem {
+
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Booking> bookings = new ArrayList<>();
+    static int nextId = 1;
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n========== MOVIE TICKET BOOKING SYSTEM ==========");
+            System.out.println("1. Book Ticket");
+            System.out.println("2. View Bookings");
+            System.out.println("3. Search Booking");
+            System.out.println("4. Update Booking");
+            System.out.println("5. Delete Booking");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    addBooking();
+                    break;
+
+                case 2:
+                    viewBookings();
+                    break;
+
+                case 3:
+                    searchBooking();
+                    break;
+
+                case 4:
+                    updateBooking();
+                    break;
+
+                case 5:
+                    deleteBooking();
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+
+        } while (choice != 6);
+    }
+
+    static void addBooking() {
+
+        sc.nextLine();
+
+        System.out.print("Enter Customer Name: ");
+        String customer = sc.nextLine();
+
+        System.out.print("Enter Movie Name: ");
+        String movie = sc.nextLine();
+
+        System.out.print("Enter Number of Seats: ");
+        int seats = sc.nextInt();
+
+        bookings.add(new Booking(nextId++, customer, movie, seats));
+
+        System.out.println("Ticket Booked Successfully.");
+    }
+
+    static void viewBookings() {
+
+        if (bookings.isEmpty()) {
+            System.out.println("No Bookings Found.");
+            return;
+        }
+
+        for (Booking b : bookings)
+            b.display();
+    }
+
+    static void searchBooking() {
+
+        System.out.print("Enter Booking ID: ");
+        int id = sc.nextInt();
+
+        for (Booking b : bookings) {
+
+            if (b.getBookingId() == id) {
+                b.display();
+                return;
+            }
+
+        }
+
+        System.out.println("Booking Not Found.");
+    }
+
+    static void updateBooking() {
+
+        System.out.print("Enter Booking ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        for (Booking b : bookings) {
+
+            if (b.getBookingId() == id) {
+
+                System.out.print("Enter New Customer Name: ");
+                String customer = sc.nextLine();
+
+                System.out.print("Enter New Movie Name: ");
+                String movie = sc.nextLine();
+
+                System.out.print("Enter New Number of Seats: ");
+                int seats = sc.nextInt();
+
+                b.update(customer, movie, seats);
+
+                System.out.println("Booking Updated Successfully.");
+                return;
+            }
+
+        }
+
+        System.out.println("Booking Not Found.");
+    }
+
+    static void deleteBooking() {
+
+        System.out.print("Enter Booking ID: ");
+        int id = sc.nextInt();
+
+        for (Booking b : bookings) {
+
+            if (b.getBookingId() == id) {
+
+                bookings.remove(b);
+
+                System.out.println("Booking Deleted Successfully.");
+                return;
+            }
+
+        }
+
+        System.out.println("Booking Not Found.");
+    }
+}
